@@ -227,7 +227,7 @@ def isInstanceOfAny(obj, classes):
     # Literals
     if obj.startswith('"'):
         # These types have been checked beforehand in Step 3
-        if any(c.startswith("xsd:") or c.startswith("rdf:") or c.startswith("geo:") or c.startswith("xsd:") for c in classes):
+        if any(c.startswith("xsd:") or c.startswith("rdf:") or c.startswith("geo:") for c in classes):
             return True
         # YAGO units are to be checked here    
         elif any(c.startswith(Prefixes.yagoUnit) for c in classes):
@@ -303,7 +303,7 @@ def writeFacts(entityGraph, out, idsFile, logFile):
                 for p in entityGraph.predicatesOf(subject):
                     if obj in entityGraph.objectsOf(subject, p):
                         if schemaClass(obj):
-                            logFile.writeMetaFact(subject, p, obj, Prefixes.ysReason, f'"Range check failed: Object is {schemaClass(obj)} and not {' or '.join(str(s) for s in targetClasses)}"')
+                            logFile.writeMetaFact(subject, p, obj, Prefixes.ysReason, f'"Range check failed: Object is {schemaClass(obj)} and not {" or ".join(str(s) for s in targetClasses)}"')
                         else:
                             logFile.writeMetaFact(subject, p, obj, Prefixes.ysReason, f'"Object not in YAGO"')
             objects2freq[obj]-=1
@@ -334,6 +334,7 @@ with TsvUtils.Timer("Step 04: Type-checking YAGO"):
         with TsvUtils.TsvFileWriter(FOLDER+"04-yago-ids.tsv") as idsFile:
             with TsvUtils.TsvFileWriter(FOLDER+"04-make-type-check.log") as logFile:
                 entityGraph=Graph()                
+                isName=False
                 
                 for split in TsvUtils.tsvTuples(FOLDER+"03-yago-facts-to-type-check.tsv", "  Type-checking facts"):
                     if len(split)<3:
@@ -361,8 +362,9 @@ with TsvUtils.Timer("Step 04: Type-checking YAGO"):
                        entityGraph.addMetaFact((subject, predicate, obj),"endDate",endDate)
                         
                 # Also flush the ids of the last entity...
-                writeId(entityGraph, idsFile, isName)
-                count+=writeFacts(entityGraph, out, idsFile, logFile)
+                if len(entityGraph):
+                    writeId(entityGraph, idsFile, isName)
+                    count+=writeFacts(entityGraph, out, idsFile, logFile)
 
     print("  Info: Number of facts:",count)    
     # Write out classes that did not get any instances    

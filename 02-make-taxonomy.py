@@ -326,7 +326,7 @@ def main():
         print("  Info: Total number of Wikidata links:", sum(len(wikidataTaxonomyDown[class_]) for class_ in wikidataTaxonomyDown))        
         
         print("  Merging taxonomy...", end="", flush=True)
-        with TsvUtils.TsvFileWriter(OUTPUT_FOLDER+"/02-make-taxonomy.log") as logWriter:
+        with TsvUtils.TsvFileWriter(OUTPUT_FOLDER+"02-make-taxonomy.log") as logWriter:
             # Initialize statistics counter
             stats = {'loops': 0, 'shortcuts': 0, 'disjoint': 0}
             

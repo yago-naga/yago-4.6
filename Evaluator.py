@@ -6,11 +6,10 @@ Compares two text files line by line
 """
 
 def compare(output_file, gold_file=None):
-    """ Compares 2 text files line by line and prints precision and recall
-        Parameters: the file to be tested and (optionally) the gold file 
+    """ Compares 2 text files line by line and prints the lines that differ.
+        Parameters: the file to be tested and (optionally) the gold file
                     if the gold file is not given, defaults to XXX-gold.tsv
-        Returns: 0 if comparison is successful, 
-                 -1 if there were problems reading the files"""
+        Returns: nothing; the verdict is printed as OK! or FAILED! """
     print("Evaluating "+output_file)
     gold_standard = f"{output_file[0:-4]}-gold.tsv" if gold_file == None else gold_file # standard file path
 

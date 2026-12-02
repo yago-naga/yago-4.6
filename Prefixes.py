@@ -11,7 +11,6 @@ CC-BY 2022 Fabian M. Suchanek
 # We need these prefixes just to print them into each file. We don't actually use them...
 
 prefixes = {
-"wikibase": "http://wikiba.se/ontology#",
 "yago": "http://yago-knowledge.org/resource/",
 "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
 "xsd": "http://www.w3.org/2001/XMLSchema#",
@@ -180,8 +179,6 @@ yagoCurrency="yago:currency"
 
 schemaPerson = "schema:Person"
 
-yagoAward = "yago:Award"
-
 schemaEvent = "schema:Event"
 
 schemaCreativeWork="schema:CreativeWork"
@@ -201,6 +198,10 @@ wikidataSiteLinks = "wikibase:sitelinks"
 wikibaseQuantityUnit="wikibase:quantityUnit"
 
 noValidTypeTemplate = '"No valid type: {:06d} site links"'
+
+# Entities that have a higher site link number than this,
+# and that are excluded due to a missing type get a special tag
+SITE_LINK_THRESHOLD=30
 
 ##########################################################################
 #             Constants for fact processing

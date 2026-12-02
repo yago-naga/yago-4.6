@@ -100,7 +100,7 @@ def translatePropertiesAndClasses(entityFacts, yagoSchema, yagoTaxonomyUp):
 
         # Translate subject and object
         if subject in yagoSchema.wikidataProperties:
-            subject = getFirst(yagoSchema.wikidataProperties[subject]).identifier
+            subject = getFirst(sorted(yagoSchema.wikidataProperties[subject])).identifier
         if subject in yagoSchema.wikidataClasses:
             subject = yagoSchema.wikidataClasses[subject].identifier
         if obj in yagoSchema.wikidataProperties:
@@ -555,10 +555,6 @@ def getSiteLinks(entityFacts):
 #             Main method
 ##########################################################################
 
-# Entities that have a higher site link number than this,
-# and that are excluded due to a missing type get a special tag
-SITE_LINK_THRESHOLD=30
-
 class treatWikidataEntity():
     """ Visitor that will handle every Wikidata entity """
     def __init__(self, workerId: int) -> None:
@@ -567,7 +563,7 @@ class treatWikidataEntity():
         self.yagoSchema = YagoSchema(SCHEMA_FILE, False)
         self.yagoTaxonomyUp: Dict[str, Set[str]] = defaultdict(set)
         for triple in TsvUtils.tsvTuples(FOLDER+"02-yago-taxonomy-to-rename.tsv"):
-            if len(triple) > 3:
+            if len(triple) > 2:
                 self.yagoTaxonomyUp[triple[0]].add(triple[2])
         self.writer: Optional[TsvUtils.TsvFileWriter] = None
         

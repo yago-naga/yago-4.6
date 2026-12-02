@@ -198,7 +198,10 @@ def blankNodeName(subject, predicate=None):
     return "ys:"+subject+predicate+"_"+str(blankNodeCounter)
     
 def triplesFromTerms(generator, predicates=None, givenSubject=None):
-    """ Iterator over the triples of a term generator """
+    """ Iterator over the triples of a term generator.
+        Caveat: Collections are supported only with plain terms or blank
+        nodes as elements. Nested collections such as ( ( a ) b ) are NOT
+        supported and lead to parse errors. """
     predicate=None
     while True:    
         # Come here to read the subject
@@ -223,7 +226,7 @@ def triplesFromTerms(generator, predicates=None, givenSubject=None):
         elif obj=='(':
             listNode=blankNodeName("list")
             previousListNode=None
-            yield (givenSubject, predicate, listNode)
+            # The link from the subject to the head list node is emitted when the first element arrives
             while True:
                 term=next(generator, None)
                 if not term:
@@ -234,6 +237,9 @@ def triplesFromTerms(generator, predicates=None, givenSubject=None):
                 else:
                     if previousListNode:
                         yield (previousListNode, 'rdf:rest', listNode)
+                    else:
+                        # First element: link the head list node to the subject
+                        yield (givenSubject, predicate, listNode)
                     if term=='[':
                         term=blankNodeName("element")
                         yield (listNode, 'rdf:first', term)
@@ -242,7 +248,11 @@ def triplesFromTerms(generator, predicates=None, givenSubject=None):
                         yield (listNode, 'rdf:first', term)
                     previousListNode=listNode
                     listNode=blankNodeName("list")
-            yield (previousListNode, 'rdf:rest', 'rdf:nil')
+            if previousListNode:
+                yield (previousListNode, 'rdf:rest', 'rdf:nil')
+            else:
+                # Empty collection () is rdf:nil
+                yield (givenSubject, predicate, 'rdf:nil')
         elif obj=='[':
             obj=blankNodeName(givenSubject, predicate)
             yield (givenSubject, predicate, obj)

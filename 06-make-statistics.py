@@ -244,7 +244,7 @@ with TsvUtils.Timer("Step 06: Collecting YAGO statistics"):
     reasonsForExclusion={}
     predicate2numExcluded={}
     with TsvUtils.TsvFileWriter(FOLDER+"06-missing-popular-entities.tsv") as popularEntitiesFile:
-        with open(FOLDER+"06-sample-logs.tsv", "wt", encoding="UTF=8") as sampleFile:
+        with open(FOLDER+"06-sample-logs.tsv", "wt", encoding="UTF-8") as sampleFile:
             for logFile in glob.glob(FOLDER+"*.log"):
                 logFileName=logFile[logFile.rfind("/")+1:]
                 sampleFile.write("# ---- "+logFileName+" ----\n\n")
@@ -257,7 +257,7 @@ with TsvUtils.Timer("Step 06: Collecting YAGO statistics"):
                     counter+=1                    
                     reason=split[6][1:-1]
                     # Popular entities go to the popular-entities file
-                    if reason.startswith("No valid type:") and reason>Prefixes.noValidTypeTemplate.format(30)[1:-1]:
+                    if reason.startswith("No valid type:") and reason>Prefixes.noValidTypeTemplate.format(Prefixes.SITE_LINK_THRESHOLD)[1:-1]:
                         popularEntitiesFile.writeTuple(split)
                     # Collect classes that can't have properties   
                     if reason.startswith("Domain check failed: Subject is rdfs:Class"):
@@ -307,7 +307,7 @@ with TsvUtils.Timer("Step 06: Collecting YAGO statistics"):
             writer.write("  "+pred[0]+": "+str(pred[1])+"\n") 
         writer.write("\nPredicates excluded:\n")
         for pred in sorted(predicate2numExcluded.items(), key=lambda x:-x[1]):
-            writer.write("  "+pred[0]+": "+str(pred[1])+" ("+str(100*pred[1]/(pred[1]+predicate2num.get(pred[0],1)))+"%)\n") 
+            writer.write("  "+pred[0]+": "+str(pred[1])+" ("+str(100*pred[1]/(pred[1]+predicate2num.get(pred[0],0)))+"%)\n") 
         writer.write("\nExclusion reasons:\n")
         for file in reasonsForExclusion:
             writer.write("  "+file+":\n")

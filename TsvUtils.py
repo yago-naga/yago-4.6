@@ -18,7 +18,7 @@ kilo=1024
 mega=1024*kilo
 giga=1024*mega
 
-BUFFER=1*giga
+BUFFER=64*mega
 
 ##########################################################################
 #             Reading lines of a file
@@ -65,7 +65,7 @@ class TsvFileWriter(object):
         self.lastWritePos = 0
       
     def __enter__(self):
-        self.file = open(self.file_name, "tw", encoding="utf=8", buffering=BUFFER)
+        self.file = open(self.file_name, "tw", encoding="utf-8", buffering=BUFFER)
         for p in Prefixes.prefixes:
             self.file.write("@prefix "+p+": <"+Prefixes.prefixes[p]+"> .\n")
         return self
@@ -120,4 +120,4 @@ if TEST and __name__ == '__main__':
         for line in tsvTuples("test-data/tsvUtils/test-input.tsv"):
             out.writeFact(line[0], line[1], line[2])
     print("done")
-    evaluator.compare("test-data/tsvUtils/test-output.tsv", "test-data/tsvUtils/test-input.tsv")
+    Evaluator.compare("test-data/tsvUtils/test-output.tsv", "test-data/tsvUtils/test-input.tsv")

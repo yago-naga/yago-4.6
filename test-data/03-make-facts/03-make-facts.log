@@ -1,4 +1,3 @@
-@prefix wikibase: <http://wikiba.se/ontology#> .
 @prefix yago: <http://yago-knowledge.org/resource/> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
@@ -6,6 +5,7 @@
 @prefix dct: <http://purl.org/dc/terms/> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix wikibase: <http://wikiba.se/ontology#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix schema: <http://schema.org/> .
 @prefix cc: <http://creativecommons.org/ns#> .
@@ -48,5 +48,5 @@
 <<	wd:Q23482	rdfs:label	"ABC J100216.27+203031.3"@mul	>>	ys:excludedFor	"Is invalid label"	.
 <<	wd:Q23482	rdf:type	schema:Thing	>>	ys:excludedFor	"No valid label"	.
 <<	schema:Event	rdfs:label	"Should go away"@en	>>	ys:excludedFor	"Already has manually defined label: Event"	.
-<<	wd:Q4736609	schema:locationCreated	schema:Thing	>>	ys:excludedFor	"Domain check failed: Subject is schema:Place, yago:AstronomicalObject and expected types are schema:Event, schema:CreativeWork, schema:Product, yago:FictionalEntity, schema:Organization"	.
-<<	wd:Q4736609	schema:inLanguage	schema:Thing	>>	ys:excludedFor	"Domain check failed: Subject is schema:Place, yago:AstronomicalObject and expected types are schema:Event, yago:PersonName, schema:CreativeWork"	.
+<<	wd:Q4736609	schema:locationCreated	schema:Thing	>>	ys:excludedFor	"Domain check failed: Subject is yago:AstronomicalObject, schema:Place and expected types are yago:FictionalEntity, schema:Event, schema:Product, schema:Organization, schema:CreativeWork"	.
+<<	wd:Q4736609	schema:inLanguage	schema:Thing	>>	ys:excludedFor	"Domain check failed: Subject is yago:AstronomicalObject, schema:Place and expected types are yago:PersonName, schema:Event, schema:CreativeWork"	.
